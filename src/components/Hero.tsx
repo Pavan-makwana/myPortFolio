@@ -145,29 +145,29 @@ export function Hero() {
           >
             <motion.button
               onClick={scrollToProjects}
-              className="px-7 py-3 rounded-full flex items-center justify-center gap-2.5 font-medium text-sm md:text-base text-white bg-white/[0.07] hover:bg-white/[0.14] border border-white/20 hover:border-white/40 shadow-lg shadow-black/30 backdrop-blur-md transition-all cursor-pointer whitespace-nowrap group"
+              className="px-9 py-3.5 min-w-[180px] rounded-full flex items-center justify-center gap-3 font-semibold text-sm md:text-base text-black bg-white hover:bg-neutral-100 shadow-lg shadow-white/5 transition-all cursor-pointer whitespace-nowrap group"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
               <span>View Projects</span>
-              <ArrowRight className="w-4 h-4 text-white/80 group-hover:translate-x-1 group-hover:text-white transition-all" />
+              <ArrowRight className="w-4 h-4 text-black group-hover:translate-x-1 transition-transform" />
             </motion.button>
 
             <motion.a
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-7 py-3 rounded-full flex items-center justify-center gap-2.5 font-medium text-sm md:text-base text-white bg-white/[0.07] hover:bg-white/[0.14] border border-white/20 hover:border-white/40 shadow-lg shadow-black/30 backdrop-blur-md transition-all cursor-pointer whitespace-nowrap group"
+              className="px-9 py-3.5 min-w-[155px] rounded-full flex items-center justify-center gap-3 font-semibold text-sm md:text-base text-black bg-white hover:bg-neutral-100 shadow-lg shadow-white/5 transition-all cursor-pointer whitespace-nowrap group"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Download className="w-4 h-4 text-white/80 group-hover:-translate-y-0.5 group-hover:text-white transition-all" />
+              <Download className="w-4 h-4 text-black group-hover:-translate-y-0.5 transition-transform" />
               <span>Resume</span>
             </motion.a>
 
             <motion.button
               onClick={scrollToContact}
-              className="px-7 py-3 rounded-full flex items-center justify-center gap-2.5 font-medium text-sm md:text-base text-white bg-white/[0.07] hover:bg-white/[0.14] border border-white/20 hover:border-white/40 shadow-lg shadow-black/30 backdrop-blur-md transition-all cursor-pointer whitespace-nowrap group"
+              className="px-9 py-3.5 min-w-[165px] rounded-full flex items-center justify-center gap-3 font-semibold text-sm md:text-base text-black bg-white hover:bg-neutral-100 shadow-lg shadow-white/5 transition-all cursor-pointer whitespace-nowrap group"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >

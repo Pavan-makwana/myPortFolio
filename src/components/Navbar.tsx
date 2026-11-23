@@ -82,11 +82,11 @@ export function Navbar() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium text-white bg-white/[0.07] hover:bg-white/[0.14] border border-white/20 hover:border-white/40 shadow-md backdrop-blur-md transition-all cursor-pointer whitespace-nowrap min-w-[120px]"
+              className="hidden md:flex items-center justify-center gap-2.5 px-7 py-2.5 rounded-full text-sm font-semibold text-black bg-white hover:bg-neutral-100 shadow-md shadow-white/5 transition-all cursor-pointer whitespace-nowrap min-w-[130px]"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.95 }}
             >
-              <Download className="w-4 h-4 text-white/80" />
+              <Download className="w-4 h-4 text-black" />
               <span>Resume</span>
             </motion.a>
 
@@ -152,7 +152,7 @@ export function Navbar() {
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white bg-white/[0.07] hover:bg-white/[0.14] border border-white/20 shadow-md mt-4 font-medium text-sm whitespace-nowrap"
+              className="flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full text-black bg-white hover:bg-neutral-100 shadow-md mt-4 font-semibold text-sm whitespace-nowrap"
               initial={{ opacity: 0, y: 20 }}
               animate={{
                 opacity: mobileMenuOpen ? 1 : 0,
@@ -161,7 +161,7 @@ export function Navbar() {
               transition={{ delay: 0.25 }}
               onClick={() => setMobileMenuOpen(false)}
             >
-              <Download className="w-4 h-4 text-white/80" />
+              <Download className="w-4 h-4 text-black" />
               <span>Resume</span>
             </motion.a>
           </div>
