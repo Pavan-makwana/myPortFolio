@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { useInView } from 'motion/react';
 import { useRef } from 'react';
-import { Github, Linkedin, Mail, Heart, Phone, MapPin } from 'lucide-react';
+import { Github, Linkedin, Mail, Phone, ArrowUp, MessageSquare, Heart } from 'lucide-react';
 
 export function Footer() {
   const ref = useRef(null);
@@ -23,6 +23,11 @@ export function Footer() {
       icon: Mail,
       href: 'mailto:pavan561981@gmail.com',
     },
+    {
+      name: 'WhatsApp',
+      icon: MessageSquare,
+      href: 'https://wa.me/916353394638?text=Hi%20Pavan!',
+    },
   ];
 
   const quickLinks = [
@@ -34,114 +39,101 @@ export function Footer() {
     { name: 'Contact', href: '#contact' },
   ];
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const el = document.querySelector(href);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
   return (
-    <footer className="py-12 px-6 border-t border-border/50" ref={ref}>
+    <footer className="py-16 px-6 border-t border-white/[0.08] bg-[#07080c] relative" ref={ref}>
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-8 mb-8">
-          {/* Brand */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5 }}
-          >
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-[var(--hero-gradient-from)] to-[var(--hero-gradient-to)] bg-clip-text text-transparent mb-4">
-              Pavan Makwana
-            </h3>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-4">
-              Full Stack & Product Developer focused on building scalable web applications, SaaS products, and mobile solutions.
-            </p>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <MapPin className="w-3.5 h-3.5 text-[var(--primary)]" />
-              <span>Ahmedabad, Gujarat, India</span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/[0.06]">
+          {/* Brand Info (6 Cols) */}
+          <div className="md:col-span-6 space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center font-bold text-white text-xs shadow-md">
+                PM
+              </div>
+              <span className="text-lg font-bold text-white tracking-tight">
+                Pavan Makwana
+              </span>
             </div>
-          </motion.div>
+            <p className="text-neutral-400 text-sm max-w-md leading-relaxed">
+              Full Stack & Product Developer specializing in scalable web apps, SaaS architecture, mobile solutions with React Native, and robust backend microservices.
+            </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>All Systems Operational · Ready to Collaborate</span>
+            </div>
+          </div>
 
-          {/* Quick Links */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            <h4 className="font-semibold mb-4">Quick Links</h4>
-            <div className="flex flex-col gap-2">
+          {/* Quick Links (3 Cols) */}
+          <div className="md:col-span-3 space-y-3">
+            <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+              Quick Navigation
+            </div>
+            <div className="grid grid-cols-2 gap-2">
               {quickLinks.map((link) => (
-                <a
+                <button
                   key={link.name}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href);
-                  }}
-                  className="text-muted-foreground hover:text-[var(--primary)] transition-colors text-sm"
+                  onClick={() => scrollToSection(link.href)}
+                  className="text-left text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
                 >
                   {link.name}
-                </a>
+                </button>
               ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Social Links & Direct Contact */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <h4 className="font-semibold mb-4">Connect</h4>
-            <div className="flex gap-4 mb-4">
+          {/* Social Links & Back to top (3 Cols) */}
+          <div className="md:col-span-3 space-y-4 md:text-right">
+            <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+              Connect With Me
+            </div>
+            <div className="flex md:justify-end items-center gap-2">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
                 return (
-                  <motion.a
+                  <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 glass rounded-lg hover:bg-muted transition-all"
-                    whileHover={{ scale: 1.1, y: -5 }}
-                    whileTap={{ scale: 0.9 }}
+                    className="p-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-neutral-400 hover:text-white hover:bg-white/[0.1] transition-all"
                     aria-label={social.name}
                   >
-                    <Icon className="w-5 h-5" />
-                  </motion.a>
+                    <Icon className="w-4 h-4" />
+                  </a>
                 );
               })}
             </div>
-            <div className="space-y-1 text-sm text-muted-foreground">
-              <p>
-                <a href="mailto:pavan561981@gmail.com" className="hover:text-[var(--primary)] transition-colors">
-                  pavan561981@gmail.com
-                </a>
-              </p>
-              <p>
-                <a href="tel:+916353394638" className="hover:text-[var(--primary)] transition-colors">
-                  +91 6353394638
-                </a>
-              </p>
+            <div>
+              <button
+                onClick={scrollToTop}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/[0.08] text-neutral-300 hover:text-white text-xs font-medium transition-all cursor-pointer"
+              >
+                <span>Back to Top</span>
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Bottom bar */}
-        <motion.div
-          className="pt-8 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : {}}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <p className="text-sm text-muted-foreground flex items-center gap-2">
+        {/* Bottom Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 font-mono">
+          <div>
             © {new Date().getFullYear()} Pavan Makwana. All rights reserved.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Built with React, Next-gen UI & TailwindCSS
-          </p>
-        </motion.div>
+          </div>
+          <div>
+            Crafted with React, Tailwind CSS, Vite & Framer Motion
+          </div>
+        </div>
       </div>
     </footer>
   );

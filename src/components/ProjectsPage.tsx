@@ -1,10 +1,9 @@
 import { motion } from 'motion/react';
-import { useInView } from 'motion/react';
-import { useRef } from 'react';
-import { ExternalLink, Github, ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ExternalLink, Github, Sparkles } from 'lucide-react';
 
 interface Project {
   title: string;
+  category: string;
   description: string;
   image: string;
   tech: string[];
@@ -17,177 +16,162 @@ interface ProjectsPageProps {
 }
 
 export function ProjectsPage({ onBack }: ProjectsPageProps) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const personalProjects: Project[] = [
+  const projects: Project[] = [
     {
-      title: 'Finance Tracker',
-      description: 'Built a full-stack finance tracking SaaS with authentication, analytics dashboard, 10+ CRUD operations, and real-time data sync using Supabase.',
-      image: 'https://media.licdn.com/dms/image/v2/D5612AQGplp7JKG6Iiw/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1673950361361?e=2147483647&v=beta&t=L4d5P81GijVgU4u1yJtFLVsIqATkfWTrymEPSd_C6_o',
-      tech: ['Next.js', 'Prisma', 'Supabase', 'TailwindCSS'],
+      title: 'Finance Tracker SaaS',
+      category: 'SaaS Platform',
+      description: 'Comprehensive full-stack financial dashboard featuring authenticated analytics, automated income/expense tracking, budget management, and real-time database sync via Supabase.',
+      image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80',
+      tech: ['Next.js', 'Prisma ORM', 'Supabase', 'Tailwind CSS', 'TypeScript'],
       github: 'https://github.com/Pavan-makwana/Finance_Tracker_P-1',
       demo: 'https://finance-tracker-pa1.vercel.app/',
     },
     {
-      title: 'Zerodha Clone',
-      description: 'Built a stock trading simulation app featuring real-time data visualization, 5+ trading modules, RESTful APIs, and user portfolio tracking.',
-      image: 'https://www.beleaftechnologies.com/static/media/dev-img-six.53e2896c3a7443267114.webp',
+      title: 'Zerodha Trading Simulation',
+      category: 'FinTech Platform',
+      description: 'Stock market simulation engine with live WebSocket streaming ticks, interactive charts, 5+ simulated execution modules, and user portfolio performance metrics.',
+      image: 'https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=800&q=80',
       tech: ['React.js', 'Node.js', 'MongoDB', 'REST APIs', 'WebSocket'],
       github: 'https://github.com/Pavan-makwana/Zerodha-Clone-pa1',
       demo: 'https://zerodha-clone-frontend-pa1.vercel.app/',
     },
     {
-      title: "Pa1's Music Player",
-      description: 'A React-based music player that provides a clean and distraction-free playlist listening experience with smooth controls and responsive UI.',
-      image: 'https://img.freepik.com/free-vector/glowing-musical-pentagram-background-with-sound-notes_1017-31220.jpg',
-      tech: ['React.js', 'JavaScript', 'HTML', 'CSS'],
-      github: 'https://github.com/Pavan-makwana/Playlist-App',
-      demo: 'https://playlist-app-pa1.vercel.app/',
+      title: 'DCA (DriveSync Cyber Assistant)',
+      category: 'Enterprise & Cyber Security',
+      description: 'Production cybersecurity suite tailored for UPI transaction fraud detection, instant incident reporting workflows, cyber awareness guides, and cross-platform mobile access.',
+      image: 'https://drivesyncinfotech.com/Img/logo.webp',
+      tech: ['React Native', 'Expo', 'NestJS', 'PostgreSQL', 'Prisma'],
+      github: 'https://github.com/Pavan-makwana',
+      demo: 'https://drivesyncinfotech.com/',
+    },
+    {
+      title: 'Geetanjali Dairy E-Commerce',
+      category: 'Commercial Web App',
+      description: 'Direct-to-consumer dairy retail web solution equipped with automated stock status, catalog filtering, customer profiles, and order processing capabilities.',
+      image: 'https://images.unsplash.com/photo-1528732263440-4dd1a18a4cc2?auto=format&fit=crop&w=800&q=80',
+      tech: ['JavaScript', 'HTML5', 'Bootstrap 5', 'E-Commerce'],
+      github: 'https://github.com/Pavan-makwana',
+      demo: 'https://geetanjalidairy.com/',
+    },
+    {
+      title: 'SoulRestroCafe Platform',
+      category: 'Hospitality Web Solution',
+      description: 'Branded restaurant experience showcasing digital dining menus, real-time table booking requests, geolocation details, and promotional event updates.',
+      image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80',
+      tech: ['HTML5', 'Bootstrap 5', 'JavaScript', 'Responsive UI'],
+      github: 'https://github.com/Pavan-makwana',
+      demo: 'https://soulrestrocafe.com/',
     },
   ];
 
-  const ProjectCard = ({ project, delay }: { project: Project; delay: number }) => (
-    <motion.div
-      className="glass rounded-2xl overflow-hidden hover:shadow-2xl transition-all group flex flex-col justify-between"
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.5, delay }}
-      whileHover={{ y: -5 }}
-    >
-      <div>
-        <div className="relative h-56 overflow-hidden bg-gradient-to-br from-primary/10 to-accent/10 flex items-center justify-center">
-          <img
-            src={project.image}
-            alt={project.title}
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.opacity = '0';
-            }}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-        </div>
-        
-        <div className="p-6 pb-2">
-          <h3 className="text-xl font-bold mb-2 group-hover:text-[var(--primary)] transition-colors">
-            {project.title}
-          </h3>
-          <p className="text-muted-foreground text-sm mb-4 leading-relaxed">
-            {project.description}
-          </p>
-          
-          <div className="flex flex-wrap gap-2 mb-4">
-            {project.tech.map((tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1 bg-[var(--primary)]/10 text-[var(--primary)] rounded-full text-xs font-medium"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-      
-      <div className="p-6 pt-0">
-        <div className="flex gap-3">
-          <motion.a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-5 py-2.5 glass border border-border/80 rounded-xl hover:bg-muted transition-all text-sm font-medium text-foreground whitespace-nowrap shadow-sm"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <Github className="w-4 h-4" />
-            <span>Code</span>
-          </motion.a>
-          <motion.a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl shadow-md shadow-indigo-500/25 transition-all text-sm font-semibold whitespace-nowrap"
-            whileHover={{ scale: 1.04 }}
-            whileTap={{ scale: 0.96 }}
-          >
-            <ExternalLink className="w-4 h-4" />
-            <span>Live Demo</span>
-          </motion.a>
-        </div>
-      </div>
-    </motion.div>
-  );
-
   return (
-    <div className="min-h-screen bg-background text-foreground pt-24 pb-20 px-6" ref={ref}>
+    <div className="min-h-screen py-24 px-6 bg-grid-pattern">
       <div className="max-w-7xl mx-auto">
-        {/* Back button */}
+        {/* Back Button with ample padding */}
         <motion.button
           onClick={onBack}
-          className="flex items-center gap-2 mb-8 text-muted-foreground hover:text-foreground transition-colors"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          whileHover={{ x: -5 }}
+          className="mb-12 px-6 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2.5 transition-all shadow-md cursor-pointer"
+          whileHover={{ x: -4 }}
+          whileTap={{ scale: 0.96 }}
         >
-          <ArrowLeft className="w-5 h-5" />
-          Back to Home
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Portfolio</span>
         </motion.button>
 
-        {/* Header */}
-        <motion.div
-          className="text-center mb-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-        >
-          <h1 className="text-4xl md:text-6xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-[var(--hero-gradient-from)] to-[var(--hero-gradient-to)] bg-clip-text text-transparent">
-              Personal Projects
-            </span>
+        {/* Page Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-semibold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Complete Portfolio</span>
+          </div>
+          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-white mb-4">
+            All Projects & Works
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            A showcase of my personal experiments and passion projects built with modern web technologies
+          <p className="text-neutral-400 text-base sm:text-lg max-w-2xl mx-auto">
+            Detailed breakdown of production software, personal engineering experiments, and client systems
           </p>
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {personalProjects.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              delay={0.2 + index * 0.1}
-            />
-          ))}
         </div>
 
-        {/* Stats Section */}
-        <motion.div
-          className="grid grid-cols-2 md:grid-cols-3 gap-6 mt-20"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.5 }}
-        >
-          {[
-            { number: `${personalProjects.length}+`, label: 'Personal Projects' },
-            { number: '10K+', label: 'Lines of Code' },
-            { number: '100%', label: 'Open Source' },
-          ].map((stat, index) => (
+        {/* Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {projects.map((project, index) => (
             <motion.div
-              key={stat.label}
-              className="text-center glass p-8 rounded-xl"
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ delay: 0.6 + index * 0.1 }}
-              whileHover={{ scale: 1.05, y: -5 }}
+              key={project.title}
+              className="rounded-3xl bg-[#0f1117] border border-white/[0.08] hover:border-white/[0.2] overflow-hidden shadow-xl transition-all duration-300 group flex flex-col justify-between"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              whileHover={{ y: -6 }}
             >
-              <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-[var(--hero-gradient-from)] to-[var(--hero-gradient-to)] bg-clip-text text-transparent mb-2">
-                {stat.number}
+              <div>
+                <div className="relative h-48 overflow-hidden bg-gradient-to-br from-blue-900/30 to-purple-900/30">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80';
+                    }}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f1117] via-[#0f1117]/40 to-transparent" />
+                  <div className="absolute top-4 left-4">
+                    <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-neutral-900/90 backdrop-blur-md text-neutral-200 border border-white/10">
+                      {project.category}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-white mb-2.5 group-hover:text-blue-400 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-neutral-400 leading-relaxed mb-5">
+                    {project.description}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mb-6">
+                    {project.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-1 rounded-lg bg-white/[0.04] text-neutral-300 border border-white/[0.06] text-xs font-mono"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-              <div className="text-sm text-muted-foreground">{stat.label}</div>
+
+              <div className="p-6 pt-0 border-t border-white/[0.06] mt-auto">
+                <div className="flex items-center gap-3 pt-4">
+                  <motion.a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-semibold text-xs inline-flex items-center justify-center gap-2 transition-all shadow-md shadow-white/5 cursor-pointer whitespace-nowrap"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-black" />
+                    <span>Live Demo</span>
+                  </motion.a>
+
+                  <motion.a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white border border-white/10 font-medium text-xs inline-flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap"
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>Code</span>
+                  </motion.a>
+                </div>
+              </div>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
       </div>
     </div>
   );
