@@ -9,8 +9,8 @@ export function Loader({ onComplete }: LoaderProps) {
   const [percentage, setPercentage] = useState(0);
 
   useEffect(() => {
-    const duration = 2000;
-    const intervalTime = 20;
+    const duration = 1600;
+    const intervalTime = 16;
     const steps = duration / intervalTime;
     const increment = 100 / steps;
     let current = 0;
@@ -22,7 +22,7 @@ export function Loader({ onComplete }: LoaderProps) {
         clearInterval(timer);
         setTimeout(() => {
           onComplete?.();
-        }, 300);
+        }, 200);
       } else {
         setPercentage(Math.floor(current));
       }
@@ -33,57 +33,40 @@ export function Loader({ onComplete }: LoaderProps) {
 
   return (
     <motion.div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-[#0a0a0f] via-[#1a1a2e] to-[#16213e]"
+      className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#08090d]"
       initial={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.1 }}
-      transition={{ duration: 0.8, ease: [0.43, 0.13, 0.23, 0.96] }}
+      exit={{ opacity: 0, scale: 1.05 }}
+      transition={{ duration: 0.6, ease: [0.43, 0.13, 0.23, 0.96] }}
     >
-      <div className="relative">
+      <div className="relative flex items-center justify-center">
+        {/* Glow backdrop */}
+        <div className="absolute w-48 h-48 bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
+
         {/* Rotating ring */}
         <motion.div
-          className="w-32 h-32 rounded-full border-4 border-transparent border-t-[var(--accent)] border-r-[var(--primary)]"
+          className="w-28 h-28 rounded-full border-2 border-white/5 border-t-blue-500 border-r-indigo-500"
           animate={{ rotate: 360 }}
-          transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
+          transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
         />
-        
-        {/* Inner circle */}
+
+        {/* Center Monogram / Percentage */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="w-24 h-24 rounded-full bg-white/5 flex items-center justify-center backdrop-blur-sm border border-white/10">
-            <motion.span
-              className="text-3xl font-bold text-white"
-              key={percentage}
-              initial={{ scale: 0.8, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.2 }}
-            >
+          <div className="flex flex-col items-center">
+            <span className="text-2xl font-bold font-mono text-white tracking-tight">
               {percentage}%
-            </motion.span>
+            </span>
           </div>
         </div>
-
-        {/* Pulsing outer glow */}
-        <motion.div
-          className="absolute inset-0 w-32 h-32 rounded-full bg-gradient-to-br from-[var(--primary)]/30 to-[var(--accent)]/30 blur-2xl"
-          animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.6, 0.4] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Additional glow effect */}
-        <motion.div
-          className="absolute inset-0 w-32 h-32 rounded-full bg-[var(--accent)]/20 blur-xl"
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        />
       </div>
-      
-      {/* Loading text */}
-      <motion.p
-        className="absolute bottom-1/3 text-white/70 text-sm tracking-widest"
-        animate={{ opacity: [0.5, 1, 0.5] }}
-        transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-      >
-        LOADING
-      </motion.p>
+
+      <div className="mt-8 flex flex-col items-center gap-1.5">
+        <span className="text-xs font-mono tracking-widest text-neutral-400 uppercase">
+          Initializing Portfolio
+        </span>
+        <span className="text-[11px] font-mono text-neutral-600">
+          Pavan Makwana · Full Stack & Product Developer
+        </span>
+      </div>
     </motion.div>
   );
 }
